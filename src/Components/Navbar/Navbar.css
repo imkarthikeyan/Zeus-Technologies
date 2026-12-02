@@ -30,8 +30,8 @@
 }
 
 .navbar-logo img {
-    width: 170px;
-    height: 54px;
+    width: 74px;
+    height: 74px;
     object-fit: contain;
     border-radius: 8px;
 }
@@ -98,7 +98,7 @@
     padding: 12px 20px;
     border-radius: 30px;
     background: var(--accent);
-    color: white;
+    color: #111;
     font-size: 13px;
     font-weight: 700;
     transition: 0.3s;

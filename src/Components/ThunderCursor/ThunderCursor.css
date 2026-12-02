@@ -24,16 +24,16 @@
 .thunder-cursor.cursor-hover {
     width: 54px;
     height: 54px;
-    background: rgba(168, 85, 247, .16);
-    border-color: rgba(168, 85, 247, .8);
+    background: rgba(245, 196, 0, .16);
+    border-color: rgba(245, 196, 0, .8);
 }
 
 .thunder-trail {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #a855f7;
-    box-shadow: 0 0 18px #a855f7, 0 0 35px rgba(168,85,247,.7);
+    background: #f5c400;
+    box-shadow: 0 0 18px #f5c400, 0 0 35px rgba(245,196,0,.7);
 }
 
 @media(pointer: coarse), (prefers-reduced-motion: reduce) {

@@ -1,16 +1,45 @@
-# React + Vite
+# Zeus Technology
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Responsive React website for Zeus Technology, built with Vite and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+## Configure inquiry email
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The contact form sends inquiries through EmailJS to `zeus.technologies.net@gmail.com`.
 
-## Expanding the ESLint configuration
+1. Create an EmailJS account and add an email service from the [Email Services dashboard](https://dashboard.emailjs.com/admin). Connect the mailbox that should send the notifications.
+2. Create an email template in the [Email Templates dashboard](https://dashboard.emailjs.com/admin/templates). Configure it as follows:
+   - **To Email:** `zeus.technologies.net@gmail.com`
+   - **From Name:** `{{from_name}}`
+   - **Reply To:** `{{reply_to}}`
+   - **Subject:** `New {{service}} inquiry from {{from_name}}`
+   - **Message body:**
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+     ```text
+     Name: {{from_name}}
+     Reply email: {{reply_to}}
+     Service: {{service}}
+
+     Project details:
+     {{message}}
+     ```
+3. Copy `.env.example` to `.env.local` in the project root.
+4. Fill in the EmailJS **Service ID**, **Template ID**, and **Public Key**. Find the Public Key on the [EmailJS Account page](https://dashboard.emailjs.com/admin/account).
+5. Restart the Vite development server.
+
+The `.env.local` file is ignored by Git. Never put an email account password or private key in the frontend or commit it.
+
+See EmailJS's guides for [adding an email service](https://www.emailjs.com/docs/tutorial/adding-email-service/) and [creating an email template](https://www.emailjs.com/docs/tutorial/creating-email-template/).
+
+## Checks
+
+```sh
+npm run lint
+npm run build
+```

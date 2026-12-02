@@ -47,7 +47,7 @@ const Footer = () => {
                     <div className="footer-column">
                         <h3>Get In Touch</h3>
 
-                        <a href="mailto:thekarthikeyan.dg@gmail.com">
+                        <a href="mailto:zeus.technologies.net@gmail.com">
                             <Mail size={15} />
                             Email Us
                         </a>
@@ -62,7 +62,7 @@ const Footer = () => {
                         </a>
 
                         <a
-                            href="https://www.linkedin.com/"
+                            href="https://www.linkedin.com/in/zeustechnologies"
                             target="_blank"
                             rel="noreferrer"
                         >

@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import emailjs from "@emailjs/browser";
 import {
   BrowserRouter,
   Routes,
@@ -318,26 +319,70 @@ const CareerPage = () => (
   </main>
 );
 
-const ContactPage = () => (
-  <main>
-    <section className="contact-section section-shell">
-      <div className="contact-copy">
-        <p className="eyebrow">Start a conversation</p>
-        <h1>Have an idea?<br /><span>Let us create it.</span></h1>
-        <a href="mailto:thekarthikeyan.dg@gmail.com"><Mail /> thekarthikeyan.dg@gmail.com</a>
-      </div>
-      <form className="contact-form" onSubmit={(event) => { event.preventDefault(); alert("Thank you! We will contact you soon."); }}>
-        <label>Name<input name="name" required /></label>
-        <label>Email<input name="email" type="email" required /></label>
-        <label>Service
-          <select name="service"><option>Web Designing</option><option>Data Analysis</option><option>Content Creating</option><option>Brand Identity</option></select>
-        </label>
-        <label>Tell us about your project<textarea name="message" rows="5" required /></label>
-        <button className="primary-button" type="submit">Send inquiry <ArrowRight size={18} /></button>
-      </form>
-    </section>
-  </main>
-);
+const ContactPage = () => {
+  const [submissionStatus, setSubmissionStatus] = useState("idle");
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const { VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY } = import.meta.env;
+
+    if (!VITE_EMAILJS_SERVICE_ID || !VITE_EMAILJS_TEMPLATE_ID || !VITE_EMAILJS_PUBLIC_KEY) {
+      setSubmissionStatus("configuration-error");
+      return;
+    }
+
+    setSubmissionStatus("sending");
+
+    try {
+      await emailjs.send(
+        VITE_EMAILJS_SERVICE_ID,
+        VITE_EMAILJS_TEMPLATE_ID,
+        {
+          from_name: formData.get("name"),
+          reply_to: formData.get("email"),
+          service: formData.get("service"),
+          message: formData.get("message")
+        },
+        { publicKey: VITE_EMAILJS_PUBLIC_KEY }
+      );
+
+      form.reset();
+      setSubmissionStatus("success");
+    } catch (error) {
+      console.error("Failed to send the Zeus Technology inquiry:", error);
+      setSubmissionStatus("send-error");
+    }
+  };
+
+  return (
+    <main>
+      <section className="contact-section section-shell">
+        <div className="contact-copy">
+          <p className="eyebrow">Start a conversation</p>
+          <h1>Have an idea?<br /><span>Let us create it.</span></h1>
+          <a href="mailto:zeus.technologies.net@gmail.com"><Mail /> zeus.technologies.net@gmail.com</a>
+        </div>
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <label>Name<input name="name" autoComplete="name" required /></label>
+          <label>Email<input name="email" type="email" autoComplete="email" required /></label>
+          <label>Service
+            <select name="service" defaultValue="Web Designing"><option>Web Designing</option><option>Data Analysis</option><option>Content Creating</option><option>Brand Identity</option></select>
+          </label>
+          <label>Tell us about your project<textarea name="message" rows="5" required /></label>
+          <button className="primary-button" type="submit" disabled={submissionStatus === "sending"} aria-busy={submissionStatus === "sending"}>
+            {submissionStatus === "sending" ? "Sending..." : "Send inquiry"} <ArrowRight size={18} />
+          </button>
+          {submissionStatus === "success" && <p className="form-status form-status-success" role="status">Thanks! Your inquiry has been sent. We’ll be in touch soon.</p>}
+          {submissionStatus === "send-error" && <p className="form-status form-status-error" role="alert">We couldn’t send your inquiry. Please try again or email us directly.</p>}
+          {submissionStatus === "configuration-error" && <p className="form-status form-status-error" role="alert">Email delivery isn’t configured yet. Add the three EmailJS settings from the README to your local environment.</p>}
+        </form>
+      </section>
+    </main>
+  );
+};
 
 const PrivacyPage = () => (
   <main>
@@ -349,9 +394,9 @@ const PrivacyPage = () => (
       <h2>Information we collect</h2>
       <p>We may collect contact and project details you voluntarily submit through our forms.</p>
       <h2>How we use information</h2>
-      <p>Information is used to respond to enquiries, deliver services and improve the Zeus Technology experience.</p>
+      <p>Contact-form submissions are processed through EmailJS to deliver your inquiry to Zeus Technology. We use the information to respond to enquiries and provide requested services.</p>
       <h2>Contact</h2>
-      <p>For privacy questions, email <a href="mailto:thekarthikeyan.dg@gmail.com">thekarthikeyan.dg@gmail.com</a>.</p>
+      <p>For privacy questions, email <a href="mailto:zeus.technologies.net@gmail.com">zeus.technologies.net@gmail.com</a>.</p>
     </section>
   </main>
 );
